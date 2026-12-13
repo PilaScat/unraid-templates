@@ -7,6 +7,7 @@ Docker templates for Unraid Community Applications, for the apps I run, build or
 | App | What it does | Template |
 |---|---|---|
 | [cinema-watch](https://github.com/PilaScat/cinema-watch) | Ticket hunts for Italian cinemas (UCI, The Space, Webtic cinemas and 18Tickets), with Telegram alerts and the seat map | [cinema-watch.xml](cinema-watch/cinema-watch.xml) |
+| [MKWRecompMP server](https://github.com/InfinityMP/MKWRecompMP) by InfinityMP | Server for MKWRecompMP, the online mod for mkw-recomp: gamertags, friends, seats and the game lobby, private or in the public server list | [mkwrecompmp-server.xml](mkwrecompmp/mkwrecompmp-server.xml) |
 | [Rewindarr](https://github.com/RaunoT/rewindarr) by RaunoT | Plex and Jellyfin statistics Spotify Wrapped style, from Tautulli or Tracearr, with Seerr requests | [rewindarr.xml](rewindarr/rewindarr.xml) |
 
 ## Install

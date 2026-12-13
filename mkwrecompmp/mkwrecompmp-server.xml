@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>mkwrecompmp-server</Name>
+  <Repository>ghcr.io/infinitymp/mkwrecompmp-server:latest</Repository>
+  <Registry>https://github.com/InfinityMP/MKWRecompMP/pkgs/container/mkwrecompmp-server</Registry>
+  <Network>host</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/InfinityMP/MKWRecompMP/issues</Support>
+  <Project>https://github.com/InfinityMP/MKWRecompMP</Project>
+  <Overview>Server for MKWRecompMP, the online mod for mkw-recomp: gamertags and friends, seats and the queue, and the game's lobby with its relays. Private by default: players add http://MKWMP_PUBLIC_IP:7000 in the mod. With MKWMP_ANNOUNCE true it is listed in the mod's public server list. Host network: open or forward TCP 7000, 8905, 8906 and UDP 3478, 8907, 10025, 49152-49407. Guide: https://github.com/InfinityMP/MKWRecompMP/blob/main/docs/HOSTING.md</Overview>
+  <Category>GameServers:</Category>
+  <WebUI/>
+  <TemplateURL>https://raw.githubusercontent.com/PilaScat/unraid-templates/main/mkwrecompmp/mkwrecompmp-server.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/InfinityMP/MKWRecompMP/main/assets/site/art/icon-512.png</Icon>
+  <ExtraParams>--restart=unless-stopped --ulimit nofile=65536:65536 --log-opt max-size=10m --log-opt max-file=3</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires/>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/mkwrecompmp" Mode="rw" Description="Keys, config, gamertags and VR; put privacy.md here for your own privacy policy. Keep it private: it holds the server's keys. On start the container gives it to PUID:PGID." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/mkwrecompmp</Config>
+  <Config Name="MKWMP_PUBLIC_IP" Target="MKWMP_PUBLIC_IP" Default="" Mode="{3}" Description="IPv4 address players reach this server at: your public IP (forward the ports on your router), or the LAN address for a LAN party." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="MKWMP_NAME" Target="MKWMP_NAME" Default="mkwmp" Mode="{3}" Description="Name shown to players: up to 32 letters, digits, spaces and _ . -" Type="Variable" Display="always" Required="false" Mask="false">mkwmp</Config>
+  <Config Name="MKWMP_CAPACITY" Target="MKWMP_CAPACITY" Default="50" Mode="{3}" Description="Players seated at once; the rest wait in a queue." Type="Variable" Display="always" Required="false" Mask="false">50</Config>
+  <Config Name="MKWMP_ANNOUNCE" Target="MKWMP_ANNOUNCE" Default="false" Mode="{3}" Description="true: listed in the mod's public server list (MKWMP_PUBLIC_IP must be public). false: private, players add the address themselves." Type="Variable" Display="always" Required="true" Mask="false">false</Config>
+  <Config Name="MKWMP_REGION" Target="MKWMP_REGION" Default="" Mode="{3}" Description="Short tag in the public server list, such as eu-west. May be empty." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="{3}" Description="User that owns the data folder and runs the server. 99 is nobody on Unraid." Type="Variable" Display="always" Required="true" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="{3}" Description="Group that owns the data folder and runs the server. 100 is users on Unraid." Type="Variable" Display="always" Required="true" Mask="false">100</Config>
+  <Config Name="MKWMP_ENDPOINT" Target="MKWMP_ENDPOINT" Default="" Mode="{3}" Description="Address players add in the mod when a reverse proxy serves port 7000 over HTTPS, such as https://mkw.example.com. Empty: http://MKWMP_PUBLIC_IP:7000." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="MKWMP_IDENTITY" Target="MKWMP_IDENTITY" Default="" Mode="{3}" Description="Accounts from an Identity Provider instead of the server's own, such as https://id.anarqz.dev. Empty: the server's own." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="MKWMP_TURN_PORT" Target="MKWMP_TURN_PORT" Default="3478" Mode="{3}" Description="UDP port of the TURN relay." Type="Variable" Display="advanced" Required="false" Mask="false">3478</Config>
+  <Config Name="MKWMP_BEHOLDER" Target="MKWMP_BEHOLDER" Default="" Mode="{3}" Description="Server list to announce to. Empty: https://beholder.anarqz.dev, the one the mod shows." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+</Container>
