@@ -20,7 +20,7 @@
   <DonateText/>
   <DonateLink/>
   <Requires/>
-  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/mkwrecompmp" Mode="rw" Description="Keys, config, gamertags and VR; put privacy.md here for your own privacy policy. Keep it private: it holds the server's keys. On start the container gives it to PUID:PGID." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/mkwrecompmp</Config>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/mkwrecompmp" Mode="rw" Description="Keys, config, gamertags and VR. Put privacy.md here for your own privacy policy, and settings of your own (HOSTING 1.6) in server.local.toml: every start writes server.toml again and merges server.local.toml into it. Keep it private: it holds the server's keys. On start the container gives it to PUID:PGID." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/mkwrecompmp</Config>
   <Config Name="MKWMP_PUBLIC_IP" Target="MKWMP_PUBLIC_IP" Default="" Mode="{3}" Description="IPv4 address players reach this server at: your public IP (forward the ports on your router), or the LAN address for a LAN party." Type="Variable" Display="always" Required="true" Mask="false"/>
   <Config Name="MKWMP_NAME" Target="MKWMP_NAME" Default="mkwmp" Mode="{3}" Description="Name shown to players: up to 32 letters, digits, spaces and _ . -" Type="Variable" Display="always" Required="false" Mask="false">mkwmp</Config>
   <Config Name="MKWMP_CAPACITY" Target="MKWMP_CAPACITY" Default="50" Mode="{3}" Description="Players seated at once; the rest wait in a queue." Type="Variable" Display="always" Required="false" Mask="false">50</Config>
